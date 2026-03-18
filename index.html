@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amigo Billy ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            /* FONDO MASCULINO TECH: Azul Marino Tech Profundo */
+            background: radial-gradient(circle at center, #1a2a44 0%, #0d121c 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- PARTÍCULAS TECH FLOTANTES --- */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #00e5ff;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- TARJETA PRINCIPAL OSCURA --- */
+        .card {
+            background: #1e222d;
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0px 20px 60px rgba(0,0,0,0.6);
+            max-width: 850px; 
+            width: 100%;
+            border: 1px solid #333;
+            z-index: 10;
+            animation: appearCard 1s ease-out;
+        }
+
+        @keyframes appearCard {
+            from { transform: scale(0.9) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* Título Neón */
+        .title {
+            font-family: 'Great Vibes', cursive;
+            color: #00e5ff;
+            font-size: 3.8rem;
+            margin: 0 0 10px 0; /* Espacio reducido para la frase bíblica */
+            line-height: 1;
+            text-shadow: 0px 0px 12px rgba(0, 229, 255, 0.4);
+        }
+
+        /* --- ICONO CENTRAL DE SHUTTERSTOCK --- */
+        .main-image-container {
+            margin-bottom: 30px;
+            animation: bounceCake 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .main-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 280px;
+            border-radius: 20px;
+            border: 5px solid #263238;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
+            object-fit: contain;
+        }
+
+        @keyframes bounceCake {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* --- DEDICATORIA BÍBLICA (Proverbios 17:17) --- */
+        .dedication-gift {
+            margin-top: 10px;
+            margin-bottom: 25px; /* Espacio antes de la cuadrícula */
+            color: #b0bec5;
+            font-size: 1rem;
+            padding: 15px;
+            background: rgba(30, 34, 45, 0.6);
+            border-radius: 10px;
+            border: 1px dashed #444;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 1s; /* Aparece después del título */
+        }
+
+        .bible-quote {
+            color: #00e5ff; /* Tono neón azul */
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+            text-shadow: 0px 0px 8px rgba(0, 229, 255, 0.3);
+        }
+
+        /* --- CUADRÍCULA DE FOTOS DINÁMICAS (Movimiento Incrementado) --- */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .images-grid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #263238;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            background-color: #263238;
+            
+            /* --- ACTUALIZADO: ANIMACIÓN FLOTANTE MÁS INTENSA --- */
+            opacity: 1; /* Siempre visible */
+            animation: floatPhotosMore 2.5s ease-in-out infinite alternate;
+        }
+
+        /* Definición de la animación flotante suave pero más notable */
+        @keyframes floatPhotosMore {
+            from { transform: translateY(0); }
+            to { transform: translateY(-18px); } /* Aumentado a 18px */
+        }
+
+        /* Tiempos de retraso asíncronos para un efecto orgánico */
+        .images-grid img:nth-child(1) { animation-delay: 0s; }
+        .images-grid img:nth-child(2) { animation-delay: 0.6s; }
+        .images-grid img:nth-child(3) { animation-delay: 1.2s; }
+        .images-grid img:nth-child(4) { animation-delay: 1.8s; }
+
+        /* Efecto Hover mantenido */
+        .images-grid img:hover {
+            transform: scale(1.15) translateY(-25px); /* Se eleva más al hover */
+            border-color: #00e5ff;
+            box-shadow: 0px 0px 20px rgba(0, 229, 255, 0.6);
+            z-index: 20;
+            animation-play-state: paused; /* Pausa el flotado al hacer hover */
+        }
+
+        /* --- MENSAJE DE BENDICIÓN FINAL --- */
+        .final-blessing {
+            color: #ffffff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+            border-top: 1px solid #333;
+            padding-top: 25px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 1.5s;
+        }
+
+        strong { color: #00bcd4; display: block; margin-top: 10px; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(10px); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 600px) {
+            .images-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .title { font-size: 2.8rem; }
+            .final-blessing { font-size: 1rem; }
+            .dedication-gift { font-size: 0.9rem; margin-top: 5px; margin-bottom: 20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Partículas flotantes tech
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(p);
+        }
+    </script>
+
+    <div class="card">
+        <div class="main-image-container">
+            <img src="https://www.shutterstock.com/image-vector/happy-cheerful-smiling-male-best-260nw-2620648609.jpg" alt="Icono amigos" class="main-image">
+        </div>
+
+        <h1 class="title">Para ti, amigo Billy ❤️</h1>
+
+        <div class="dedication-gift">
+            de regalo esta porción bíblica:
+            <span class="bible-quote">Proverbios 17:17</span>
+        </div>
+
+        <div class="images-grid">
+            <img src="https://i.postimg.cc/4N1FVXPx/image.png" alt="Foto 1">
+            <img src="https://i.postimg.cc/9MTLM20g/image.png" alt="Foto 2">
+            <img src="https://i.postimg.cc/BZThfJdX/image.png" alt="Foto 3">
+            <img src="https://i.postimg.cc/rwPjNst7/image.png" alt="Foto 4">
+        </div>
+
+        <div class="final-blessing">
+            Querido Amigo STEVEN MOISÉS , quiero darte la gracias por acompañarme y ser parte de mi locuras pasada , ser parte cuando volví a nacer de nuevo ( me bauticé ) por tu fidelidad en aquel tiempo .
+
+            <br>
+            <strong>pdta: nunca te olvides de buscar de Dios y volver a nacer de nuevo porque mientras haya vida hay esperanza de ser salvo 💖</strong>
+        </div>
+    </div>
+
+</body>
+</html>
